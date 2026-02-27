@@ -41,6 +41,20 @@ wsl --install -d Ubuntu
 
 Reboot Windows if prompted.
 
+If `wsl --status` later shows `WSL_E_WSL_OPTIONAL_COMPONENT_REQUIRED`, enable required features explicitly:
+
+```powershell
+Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux -All -NoRestart
+Enable-WindowsOptionalFeature -Online -FeatureName VirtualMachinePlatform -All -NoRestart
+wsl --install --no-distribution
+```
+
+Then reboot Windows, and run:
+
+```powershell
+wsl --install -d Ubuntu
+```
+
 ### PowerShell (User)
 
 ```powershell
@@ -225,6 +239,24 @@ gh auth login
 
 ## 9) Troubleshooting
 
+### `WSL_E_WSL_OPTIONAL_COMPONENT_REQUIRED`
+
+Symptom: `wsl --status` or `wsl -l -v` fails with `WSL_E_WSL_OPTIONAL_COMPONENT_REQUIRED`.
+
+Fix (PowerShell as Administrator):
+
+```powershell
+Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux -All -NoRestart
+Enable-WindowsOptionalFeature -Online -FeatureName VirtualMachinePlatform -All -NoRestart
+wsl --install --no-distribution
+```
+
+Reboot Windows, then install Ubuntu:
+
+```powershell
+wsl --install -d Ubuntu
+```
+
 ### Codex/CLI TTY issue
 
 Symptom: Codex complains about non-interactive input or raw mode/TTY.
@@ -233,6 +265,14 @@ Fixes:
 - Run `codex` directly in interactive terminal (Windows Terminal + WSL tab).
 - Avoid piping stdin into `codex` for normal interactive usage.
 - If using tmux/screen, ensure terminal supports TTY properly.
+
+### `omx` errors in Windows PowerShell
+
+Symptom: `omx --version` fails in Windows shell with an ESM path/scheme error.
+
+Fix:
+- Run OMX from **WSL Ubuntu shell**, not Windows PowerShell.
+- Keep Node/Codex/OMX installation and usage in WSL for consistency.
 
 ### PATH issues (`codex`, `omx`, or `node` not found)
 
