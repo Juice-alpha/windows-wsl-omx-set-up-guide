@@ -2,6 +2,10 @@
 
 A practical, from-scratch setup path for a fresh Windows machine to a working WSL Ubuntu development environment with Git, Node, OpenAI Codex CLI, and oh-my-codex (OMX).
 
+## Related docs
+
+- [Portable `opc` / `oex` shell functions](docs/opc-oex-portable.md)
+
 ## Target audience
 
 This guide is for developers who:
