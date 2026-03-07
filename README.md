@@ -2,6 +2,11 @@
 
 A practical, from-scratch setup path for a fresh Windows machine to a working WSL Ubuntu development environment with Git, Node, OpenAI Codex CLI, and oh-my-codex (OMX).
 
+
+## Additional detailed guide (Korean)
+
+- [Windows+WSL code-server/SSH tunnel secure setup (KR)](docs/wsl-code-server-ssh-tunnel-ko.md)
+
 ## Target audience
 
 This guide is for developers who:
