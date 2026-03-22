@@ -5,6 +5,7 @@ A practical, from-scratch setup path for a fresh Windows machine to a working WS
 
 ## Additional detailed guide (Korean)
 
+- [Windows+WSL quickstart for VS Code / Git SSH / Node / Codex / OMX (KR)](docs/windows-wsl-omx-quickstart-ko.md)
 - [Windows+WSL code-server/SSH tunnel secure setup (KR)](docs/wsl-code-server-ssh-tunnel-ko.md)
 
 ## Target audience
